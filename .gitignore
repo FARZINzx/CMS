@@ -72,3 +72,5 @@ uploads/
 # TypeScript
 # ===============================
 *.tsbuildinfo
+
+/app/generated/prisma
