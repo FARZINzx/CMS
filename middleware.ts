@@ -3,7 +3,7 @@ import type {NextRequest} from 'next/server'
 import {verifySession} from '@/lib/session'
 
 // 1. Define which routes are protected
-const protectedRoutes = ['/dashboard', '/posts', '/admin']
+const protectedRoutes = ['/dashboard', '/posts', '/admin','/']
 // const publicRoutes = ['/login', '/', '/blog']
 
 export default async (req: NextRequest) => {
