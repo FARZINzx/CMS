@@ -36,7 +36,42 @@ export async function createPost(formData: FormData) {
         return
     }
 
-    // 4. Redirect to the list of posts (which we will build later)
-    revalidatePath('/dashboard') // Refresh data
-    redirect('/dashboard')
+    // 4. Redirect to the list of posts
+    revalidatePath('/posts') // Refresh data
+    redirect('/posts')
+}
+
+export async function deletePost(postId: string) {
+    const session = await verifySession()
+
+    // 1. Security Check: Must be logged in
+    if (!session || !session.userId) {
+        redirect('/login')
+    }
+
+    // 2. Verify the post belongs to the user
+    const post = await prisma.post.findUnique({
+        where: { id: postId },
+    })
+
+    if (!post) {
+        throw new Error('Post not found')
+    }
+
+    if (post.authorId !== session.userId) {
+        throw new Error('Unauthorized: You can only delete your own posts')
+    }
+
+    // 3. Delete the post
+    try {
+        await prisma.post.delete({
+            where: { id: postId },
+        })
+    } catch (error) {
+        console.error("Database Error:", error)
+        throw new Error('Failed to delete post')
+    }
+
+    // 4. Revalidate the posts page
+    revalidatePath('/posts')
 }
