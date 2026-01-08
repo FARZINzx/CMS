@@ -107,7 +107,7 @@ export default async function PostsPage() {
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex items-center justify-end gap-2">
                         <Link
-                          href={`/posts/${post.id}`}
+                          href={`/posts/${post.id}/edit`}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded transition-colors"
                           aria-label="Edit post"
                         >
